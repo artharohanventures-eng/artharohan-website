@@ -257,4 +257,22 @@
       });
     }
   });
+
+  /* WhatsApp forms open the chat with window.open, which the click
+     listener above never sees. Count those here as well. */
+  var nativeOpen = window.open;
+  window.open = function (url) {
+    try {
+      if (typeof gtag === "function" && /wa\.me|api\.whatsapp\.com/.test(String(url))) {
+        var info = {
+          method: "whatsapp_form",
+          page_path: window.location.pathname,
+          page_title: document.title
+        };
+        gtag("event", "whatsapp_click", info);
+        gtag("event", "generate_lead", info);
+      }
+    } catch (err) {}
+    return nativeOpen.apply(window, arguments);
+  };
 })();
