@@ -157,6 +157,13 @@
   .nav-cta { background: var(--gold); color: var(--navy) !important; padding: 8px 16px; border-radius: 4px; font-weight: 700 !important; }
 
   @media (max-width: 600px) { .result-val { font-size: 1.7rem; } }
+  .tbl-wrap { overflow-x: auto; }
+  .emi-tbl { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  .emi-tbl th, .emi-tbl td { padding: 10px 8px; border-bottom: 1px solid rgba(201,168,68,0.18); text-align: right; white-space: nowrap; }
+  .emi-tbl th:first-child { text-align: left; color: var(--cream); }
+  .emi-tbl thead th { color: var(--gold-light); }
+  .emi-tbl td a { font-weight: 700; color: #25D366; }
+  @media (max-width: 420px) { .emi-tbl { font-size: 0.74rem; } .emi-tbl th, .emi-tbl td { padding: 9px 4px; } }
 </style>
 </head>
 <body>
@@ -182,8 +189,8 @@
   <div class="calc-box">
     <div class="calc-inputs">
       <div>
-        <div class="calc-field-top"><label for="loan-amount">Loan Amount</label><span class="calc-field-val-wrap">₹<input type="number" id="loan-amount-num" class="field-num" value="1000000" min="100000" max="10000000" step="50000"></span></div>
-        <input type="range" id="loan-amount" min="100000" max="10000000" step="50000" value="1000000">
+        <div class="calc-field-top"><label for="loan-amount">Loan Amount</label><span class="calc-field-val-wrap">₹<input type="number" id="loan-amount-num" class="field-num" value="1000000" min="100000" max="50000000" step="50000"></span></div>
+        <input type="range" id="loan-amount" min="100000" max="50000000" step="50000" value="1000000">
       </div>
       <div>
         <div class="calc-field-top"><label for="loan-rate">Interest Rate</label><span class="calc-field-val-wrap"><input type="number" id="loan-rate-num" class="field-num" value="16" min="10" max="26" step="0.25">%</span></div>
@@ -299,6 +306,39 @@
       data-ad-client="ca-pub-7484251090394351"
       data-ad-slot="0000000000"></ins>
     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <div class="content-section" id="msme-emi-table">
+    <h2>MSME and Business Loan EMI Table: Rs 5 Lakh to Rs 1 Crore</h2>
+    <p>Monthly EMI worked out at an example rate of 16% a year. The rate is only an illustration, not a lender's offer. Tap "Ask" to send that amount on WhatsApp.</p>
+    <div class="tbl-wrap"><table class="emi-tbl">
+<thead><tr><th scope="col">Loan</th><th scope="col">1 year</th><th scope="col">3 years</th><th scope="col">5 years</th><th scope="col">WhatsApp</th></tr></thead>
+<tbody>
+<tr><th scope="row">Rs 5 lakh</th><td>Rs 45,365</td><td>Rs 17,579</td><td>Rs 12,159</td><td><a href="https://wa.me/917838355855?text=Hi%2C%20I%20need%20a%20business%20loan.%0AAmount%3A%20Rs%205%20lakh%0ABusiness%20type%3A%20___%0ADocuments%3A%20GST%20%2F%20ITR%20%2F%20Bank%20statement" target="_blank" rel="noopener noreferrer">Ask</a></td></tr>
+<tr><th scope="row">Rs 10 lakh</th><td>Rs 90,731</td><td>Rs 35,157</td><td>Rs 24,318</td><td><a href="https://wa.me/917838355855?text=Hi%2C%20I%20need%20a%20business%20loan.%0AAmount%3A%20Rs%2010%20lakh%0ABusiness%20type%3A%20___%0ADocuments%3A%20GST%20%2F%20ITR%20%2F%20Bank%20statement" target="_blank" rel="noopener noreferrer">Ask</a></td></tr>
+<tr><th scope="row">Rs 15 lakh</th><td>Rs 1,36,096</td><td>Rs 52,736</td><td>Rs 36,477</td><td><a href="https://wa.me/917838355855?text=Hi%2C%20I%20need%20a%20business%20loan.%0AAmount%3A%20Rs%2015%20lakh%0ABusiness%20type%3A%20___%0ADocuments%3A%20GST%20%2F%20ITR%20%2F%20Bank%20statement" target="_blank" rel="noopener noreferrer">Ask</a></td></tr>
+<tr><th scope="row">Rs 20 lakh</th><td>Rs 1,81,462</td><td>Rs 70,314</td><td>Rs 48,636</td><td><a href="https://wa.me/917838355855?text=Hi%2C%20I%20need%20a%20business%20loan.%0AAmount%3A%20Rs%2020%20lakh%0ABusiness%20type%3A%20___%0ADocuments%3A%20GST%20%2F%20ITR%20%2F%20Bank%20statement" target="_blank" rel="noopener noreferrer">Ask</a></td></tr>
+<tr><th scope="row">Rs 25 lakh</th><td>Rs 2,26,827</td><td>Rs 87,893</td><td>Rs 60,795</td><td><a href="https://wa.me/917838355855?text=Hi%2C%20I%20need%20a%20business%20loan.%0AAmount%3A%20Rs%2025%20lakh%0ABusiness%20type%3A%20___%0ADocuments%3A%20GST%20%2F%20ITR%20%2F%20Bank%20statement" target="_blank" rel="noopener noreferrer">Ask</a></td></tr>
+<tr><th scope="row">Rs 30 lakh</th><td>Rs 2,72,193</td><td>Rs 1,05,471</td><td>Rs 72,954</td><td><a href="https://wa.me/917838355855?text=Hi%2C%20I%20need%20a%20business%20loan.%0AAmount%3A%20Rs%2030%20lakh%0ABusiness%20type%3A%20___%0ADocuments%3A%20GST%20%2F%20ITR%20%2F%20Bank%20statement" target="_blank" rel="noopener noreferrer">Ask</a></td></tr>
+<tr><th scope="row">Rs 50 lakh</th><td>Rs 4,53,654</td><td>Rs 1,75,785</td><td>Rs 1,21,590</td><td><a href="https://wa.me/917838355855?text=Hi%2C%20I%20need%20a%20business%20loan.%0AAmount%3A%20Rs%2050%20lakh%0ABusiness%20type%3A%20___%0ADocuments%3A%20GST%20%2F%20ITR%20%2F%20Bank%20statement" target="_blank" rel="noopener noreferrer">Ask</a></td></tr>
+<tr><th scope="row">Rs 1 crore</th><td>Rs 9,07,309</td><td>Rs 3,51,570</td><td>Rs 2,43,181</td><td><a href="https://wa.me/917838355855?text=Hi%2C%20I%20need%20a%20business%20loan.%0AAmount%3A%20Rs%201%20crore%0ABusiness%20type%3A%20___%0ADocuments%3A%20GST%20%2F%20ITR%20%2F%20Bank%20statement" target="_blank" rel="noopener noreferrer">Ask</a></td></tr>
+</tbody></table></div>
+  </div>
+
+  <div class="content-section" id="msme-rate-calculator">
+    <h2>MSME Loan Interest Rate Calculator: What Each Rate Costs</h2>
+    <p>Same loan of Rs 10 lakh over 3 years, at different yearly rates. Use the sliders above for your own amount and rate.</p>
+    <div class="tbl-wrap"><table class="emi-tbl">
+<thead><tr><th scope="col">Yearly rate</th><th scope="col">Monthly EMI</th><th scope="col">Total interest</th></tr></thead>
+<tbody>
+<tr><th scope="row">12%</th><td>Rs 33,214</td><td>Rs 1,95,715</td></tr>
+<tr><th scope="row">14%</th><td>Rs 34,178</td><td>Rs 2,30,395</td></tr>
+<tr><th scope="row">16%</th><td>Rs 35,157</td><td>Rs 2,65,653</td></tr>
+<tr><th scope="row">18%</th><td>Rs 36,152</td><td>Rs 3,01,486</td></tr>
+<tr><th scope="row">21%</th><td>Rs 37,675</td><td>Rs 3,56,302</td></tr>
+<tr><th scope="row">24%</th><td>Rs 39,233</td><td>Rs 4,12,383</td></tr>
+</tbody></table></div>
+    <p>Not sure how much you can borrow? See <a href="/business-loan/how-much-business-loan-on-turnover">business loan on turnover</a>, <a href="/business-loan/gst-based-business-loan-delhi">loan on GST returns</a>, <a href="/business-loan/business-loan-eligibility">eligibility</a> and <a href="/business-loan/business-loan-documents-required">documents required</a>.</p>
   </div>
 
   <div class="content-section">
