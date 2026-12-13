@@ -299,6 +299,7 @@ footer{background:#070f1d;color:var(--muted);padding:48px 0 114px;font-size:.84r
 .head p.eyebrow,.htop p.eyebrow{color:var(--be)}
 @media (max-width:1120px){.mini{display:flex;justify-content:space-between;gap:10px;position:sticky;top:calc(var(--nav-h) + 6px);z-index:20;background:var(--mg);color:var(--be);border-radius:99px;padding:11px 16px;margin-bottom:10px;font-weight:700;font-size:.86rem;text-decoration:none;box-shadow:0 8px 18px rgba(0,0,0,.35)}}
 .score .sroom{grid-column:1/-1;border-top:2px solid rgba(70,12,50,.25);padding-top:8px;font-size:.98rem}.score.short .sroom{background:#fff;border:0;border-radius:12px;padding:9px 12px}
+.topwa{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 14px}.topwa p{margin:0;flex:1 1 260px;font-size:.8rem;line-height:1.45;color:#fff;opacity:.88}.topwa .btn svg{width:20px;height:20px;flex:none}@media (max-width:560px){.topwa .btn{width:100%;justify-content:center}.topwa p{flex-basis:100%}}
 .warn{font-weight:600;color:#6b4400;font-size:.68rem}.gnote{font-size:.72rem;color:#5c4a57;margin:6px 0 2px}
 .htop p.lead3{display:none}.fix li:only-child{grid-column:1/-1}.sub{font-size:1.3rem;margin:30px 0 14px}
 .own{background:var(--be);color:#fff;border-radius:22px;padding:22px 24px;margin-bottom:20px}.own h3{font-size:1.3rem}.own p{margin:4px 0;font-size:.9rem;color:#fbe6f0}.own ul{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.own li{background:rgba(255,255,255,.1);border-radius:12px;padding:12px;font-size:.88rem}.own li b{display:block;color:var(--mg);font-size:1.1rem}
@@ -332,6 +333,7 @@ footer{background:#070f1d;color:var(--muted);padding:48px 0 114px;font-size:.84r
    <div><p class="lead2">Change the details. Six lenders' published conditions turn green or red, and you see the monthly EMI your income can carry. No sign-up, no credit pull.</p>
     <p class="lead3">6 lenders' published conditions. No sign-up, no credit pull.</p><p class="byline"><b>Artharohan Ventures</b>, New Delhi, loan facilitator, not a lender &middot; Page by Manisha Bindra &middot; Reviewed 5 December 2026</p></div>
   </div>
+  <div class="topwa"><a class="btn btn-wa" data-label="hero" href="https://wa.me/917838355855?text=Hi%20Artharohan%2C%20I%20need%20a%20business%20loan.%0AAmount%3A%20Rs%20%0ABusiness%20type%3A%20%0ACity%3A%20%0ADocuments%20I%20have%3A%20GST%20returns%20/%20Bank%20statement%20/%20ITR%0A%28Ref%3A%20bl_eligibility_top%29" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.93 9.93 0 1 0 12.04 2zm0 18.1a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.08.89.9-3-.2-.31a8.1 8.1 0 1 1 6.81 3.73zm4.44-6.06c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06a6.6 6.6 0 0 1-1.95-1.2 7.3 7.3 0 0 1-1.35-1.68c-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.8-.2-.47-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.1 3.64.57.25 1.02.4 1.37.5.58.18 1.1.16 1.51.1.46-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28z"/></svg><span>Send loan amount on WhatsApp</span></a><p>No form needed: GST returns, bank statement or ITR. You pay us nothing. If a loan is disbursed through us, the lender may pay us a commission.</p></div>
   <a class="mini" href="#gateboard"><span id="mScore">Checking</span><span id="mAmt"></span></a>
   <div class="desk">
    <form class="form" id="form" onsubmit="return false" aria-label="Your business details">
@@ -718,7 +720,7 @@ function summary(){
 function msg(l){
  var head={tool:"please check my business loan eligibility.",fixlist:"please help me with my eligibility gaps.",lender_table:"which lender fits my business?",formula:"please work out my business loan amount.",rejected:"my business loan was rejected.",docs:"please check my file.",closing:"please check my business loan eligibility.",sticky:"please check my business loan eligibility."}[l]||"please check my business loan eligibility.";
  var m="Hi Artharohan, "+head+"\n";
- if(touched){m+=summary();}else{m+="Business type: \nYears running: \nYearly turnover: \nLoan needed: \n";}
+ if(touched){m+=summary();}else{m+="Business type: \nYears running: \nYearly turnover: \nLoan needed: \nDocuments I have: GST returns / Bank statement / ITR\n";}
  if(l==="rejected"){m+="Reason given: \n";}
  if(l==="docs"){var got=[],miss=[];[].forEach.call(document.querySelectorAll("#docList input"),function(c){(c.checked?got:miss).push(c.getAttribute("data-n"));});m+=got.length?(miss.length?"Papers I still need: "+miss.join(", ")+".\n":"All 8 papers are ready.\n"):"Please send me the list of papers needed.\n";}
  return m+"(Ref: "+PAGE+")";
