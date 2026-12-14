@@ -164,6 +164,14 @@
   .emi-tbl thead th { color: var(--gold-light); }
   .emi-tbl td a { font-weight: 700; color: #25D366; }
   @media (max-width: 420px) { .emi-tbl { font-size: 0.72rem; } .emi-tbl th, .emi-tbl td { padding: 9px 2px; } }
+  .emi-stick { display: none; }
+  @media (max-width: 900px) {
+    body { padding-bottom: 84px; }
+    .emi-stick { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 400; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: var(--navy-light); border-top: 2px solid var(--gold); }
+    .emi-stick span { font-size: 0.74rem; line-height: 1.35; color: var(--muted); }
+    .emi-stick b { display: block; font-size: 0.98rem; color: var(--gold-light); }
+    .emi-stick a { flex-shrink: 0; background: #25D366; color: #062b14; font-weight: 700; font-size: 0.9rem; text-decoration: none; padding: 12px 16px; border-radius: 8px; }
+  }
 </style>
 </head>
 <body>
@@ -212,11 +220,16 @@
       </div>
     </div>
 
-    <a href="#" id="emi-wa-btn" target="_blank" rel="noopener noreferrer" class="btn-wa">💬 Get This Rate Confirmed on WhatsApp →</a>
+    <a href="#" id="emi-wa-btn" target="_blank" rel="noopener noreferrer" class="btn-wa">💬 Send These Numbers on WhatsApp →</a>
 
     <div class="disclaimer-box">
       <strong>Important:</strong> This is an estimate based on the rate you entered, not a loan offer. Your actual interest rate depends on the lender, your business vintage, credit score, and current market rates, and can only be confirmed by the lender at the time of application. Artharohan is not a bank or NBFC; approvals and final terms rest with the respective lending institution.
     </div>
+  </div>
+
+  <div class="emi-stick">
+    <span><b id="emi-stick-val">Business loan</b>Rs 5 lakh to 5 crore. You pay us nothing.</span>
+    <a href="https://wa.me/917838355855?text=Hi%2C%20I%20need%20a%20business%20loan.%0AAmount%3A%20Rs%20___%0ABusiness%20type%3A%20___%0ADocuments%3A%20GST%20%2F%20ITR%20%2F%20Bank%20statement" id="emi-stick-wa" target="_blank" rel="noopener noreferrer">WhatsApp</a>
   </div>
 
   <script>
@@ -273,9 +286,15 @@
         + 'Loan Amount: ' + fmtINR(P) + '\n'
         + 'Interest Rate: ' + annualRate.toFixed(2) + '% p.a.\n'
         + 'Tenure: ' + years + ' years\n'
-        + 'Estimated EMI: ' + fmtINR(emi) + '\n\n'
-        + 'Can you confirm this against real lenders?';
-      document.getElementById('emi-wa-btn').href = 'https://wa.me/917838355855?text=' + encodeURIComponent(waText);
+        + 'Estimated EMI: ' + fmtINR(emi) + '\n'
+        + 'Business type: ___\n'
+        + 'City: ___\n'
+        + 'Documents I have: GST / ITR / Bank statement\n\n'
+        + 'Which lenders can look at this? Ref: EMI calculator';
+      var waHref = 'https://wa.me/917838355855?text=' + encodeURIComponent(waText);
+      document.getElementById('emi-wa-btn').href = waHref;
+      document.getElementById('emi-stick-wa').href = waHref;
+      document.getElementById('emi-stick-val').textContent = 'EMI ' + fmtINR(emi) + ' a month';
     }
 
     linkSliderAndNumber('loan-amount', 'loan-amount-num', calcEMI);
@@ -291,7 +310,7 @@
       <a href="/business-loans" class="cross-sell-card">
         <span class="cs-icon">🏦</span>
         <h3>Business Loan Guidance</h3>
-        <p>Full eligibility, documents, and honest lender comparison for Delhi NCR.</p>
+        <p>Eligibility, documents and lender options for businesses across India.</p>
       </a>
       <a href="/loan-against-property" class="cross-sell-card">
         <span class="cs-icon">📄</span>
@@ -441,7 +460,7 @@
       <a href="/business-loans" class="related-card">
         <span class="rc-icon">🏦</span>
         <h3>Business Loan Guidance</h3>
-        <p>Eligibility, documents, and honest lender comparison for Delhi NCR.</p>
+        <p>Eligibility, documents and lender options for businesses across India.</p>
       </a>
       <a href="/personal-loan-emi-calculator" class="related-card">
         <span class="rc-icon">💰</span>
