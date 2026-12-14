@@ -738,7 +738,7 @@ $("price").setAttribute("aria-valuetext","Rs 20 lakh");
 render();
 if(window.innerWidth<981){$("srcbox").open=false;}
 if("IntersectionObserver" in window){var vis=new Set();var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){vis.add(x.target);}else{vis.delete(x.target);}});document.querySelector(".dock").classList.toggle("hide",vis.size>0);},{threshold:.9});[].forEach.call(document.querySelectorAll("main .js-wa"),function(a){io.observe(a);});}
-function early(){document.querySelector(".dock").classList.toggle("early",window.scrollY<600);}window.addEventListener("scroll",early,{passive:true});early();
+function early(){document.querySelector(".dock").classList.toggle("early",window.innerWidth>980&&window.scrollY<600);}window.addEventListener("scroll",early,{passive:true});early();
 window.__ml={plan:plan,emi:emi};
 })();
 </script>
