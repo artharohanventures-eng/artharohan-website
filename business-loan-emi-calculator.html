@@ -157,6 +157,13 @@
   .nav-cta { background: var(--gold); color: var(--navy) !important; padding: 8px 16px; border-radius: 4px; font-weight: 700 !important; }
 
   @media (max-width: 600px) { .result-val { font-size: 1.7rem; } }
+  .msme-calc { border: 1px solid rgba(201,168,68,0.35); border-radius: 10px; padding: 16px; margin: 14px 0 18px; background: var(--navy-light); }
+  .msme-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+  .msme-in label { font-size: 0.78rem; color: var(--muted); }
+  .msme-in input { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 10px; font-size: 1rem; border-radius: 6px; border: 1px solid rgba(201,168,68,0.4); background: var(--navy); color: var(--cream); }
+  .msme-calc .msme-out b { color: var(--gold-light); font-size: 1.1rem; }
+  .msme-calc .msme-fee { font-size: 0.78rem; margin: 10px 0 0; }
+  .msme-calc .btn-wa { box-sizing: border-box; margin-top: 8px; }
   .tbl-wrap { overflow-x: auto; }
   .emi-tbl { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
   .emi-tbl th, .emi-tbl td { padding: 10px 8px; border-bottom: 1px solid rgba(201,168,68,0.18); text-align: right; white-space: nowrap; }
@@ -382,8 +389,41 @@
   </div>
 
   <div class="content-section" id="msme-rate-calculator">
-    <h2>MSME Loan Interest Rate Calculator: What Each Rate Costs</h2>
-    <p>Same loan of Rs 10 lakh over 3 years, at different yearly rates. Use the sliders above for your own amount and rate.</p>
+    <h2>MSME Loan Interest Rate Calculator</h2>
+    <p>Put in your amount, the rate you were quoted and the months. See the EMI, the total interest and what one percent less would save. The rate is your own figure or an example, not an offer.</p>
+    <div class="msme-calc">
+      <div class="msme-in">
+        <label for="msme-amt">Loan amount (Rs lakh)<input id="msme-amt" type="number" inputmode="decimal" min="1" max="500" step="1" value="10"></label>
+        <label for="msme-rate">Yearly rate (%)<input id="msme-rate" type="number" inputmode="decimal" min="8" max="36" step="0.25" value="16"></label>
+        <label for="msme-months">Months<input id="msme-months" type="number" inputmode="numeric" min="6" max="84" step="6" value="36"></label>
+      </div>
+      <p class="msme-out" aria-live="polite">Monthly EMI <b id="msme-emi">Rs 35,157</b><br>Total interest <b id="msme-int">Rs 2,65,653</b><br><span id="msme-save">At 1% less you would pay about Rs 17,701 less interest.</span></p>
+      <a class="btn-wa" id="msme-wa" data-label="msme_rate_calc" href="https://wa.me/917838355855?text=Hi%20Artharohan%2C%20I%20want%20to%20check%20MSME%20loan%20rates.%0AAmount%3A%20Rs%2010%20lakh%0ABusiness%20type%3A%20___%0ACity%3A%20___%0ADocuments%3A%20GST%20returns%20%2F%20Bank%20statement%20%2F%20ITR%0ARef%3A%20MSME%20rate%20calculator" target="_blank" rel="noopener">Ask on WhatsApp which lenders fit this amount</a>
+      <p class="msme-fee">You pay us nothing. If a loan is disbursed through us, the lender may pay us a commission.</p>
+    </div>
+    <script>
+    (function () {
+      function $(i) { return document.getElementById(i); }
+      function inr(x) { return 'Rs ' + Math.round(x).toLocaleString('en-IN'); }
+      function calc(P, rate, n) { var r = rate / 1200; var e = P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1); return { emi: e, interest: e * n - P }; }
+      function run() {
+        var lakh = parseFloat($('msme-amt').value), rate = parseFloat($('msme-rate').value), n = Math.round(parseFloat($('msme-months').value));
+        if (!(lakh >= 1 && lakh <= 500 && rate >= 8 && rate <= 36 && n >= 6 && n <= 84)) {
+          $('msme-emi').textContent = 'not shown'; $('msme-int').textContent = 'not shown';
+          $('msme-save').textContent = 'Use Rs 1 to 500 lakh, 8 to 36 percent and 6 to 84 months.';
+          return;
+        }
+        var P = lakh * 100000, a = calc(P, rate, n), b = calc(P, rate - 1, n);
+        $('msme-emi').textContent = inr(a.emi);
+        $('msme-int').textContent = inr(a.interest);
+        $('msme-save').textContent = 'At 1% less you would pay about ' + inr(a.interest - b.interest) + ' less interest.';
+        $('msme-wa').href = 'https://wa.me/917838355855?text=' + encodeURIComponent('Hi Artharohan, I want to check MSME loan rates.\nAmount: Rs ' + lakh + ' lakh\nRate I am looking at: ' + rate + '% a year\nMonths: ' + n + '\nEMI shown: ' + inr(a.emi) + '\nBusiness type: ___\nCity: ___\nDocuments: GST returns / Bank statement / ITR\nRef: MSME rate calculator');
+      }
+      ['msme-amt', 'msme-rate', 'msme-months'].forEach(function (i) { $(i).addEventListener('input', run); });
+      run();
+    })();
+    </script>
+    <p>Same loan of Rs 10 lakh over 3 years, at different yearly rates.</p>
     <div class="tbl-wrap"><table class="emi-tbl">
 <thead><tr><th scope="col">Yearly rate</th><th scope="col">Monthly EMI</th><th scope="col">Total interest</th></tr></thead>
 <tbody>
