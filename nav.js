@@ -98,7 +98,7 @@
   var desktopNav =
     '<nav>' +
       '<div class="nav-logo" onclick="window.location.href=\'https://artharohan.in/\'">' +
-        '<div class="nav-mark">\u0905</div>' +
+        '<div class="nav-mark">A</div>' +
         '<span class="nav-brand">ARTHAROHAN</span>' +
       '</div>' +
       '<ul class="nav-links" id="navLinks">' +
