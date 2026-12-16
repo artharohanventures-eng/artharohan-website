@@ -521,9 +521,15 @@
             "Monthly sales: " + show(data.sales) + "\n" +
             "GST registered: " + data.gst + "\n" +
             "Running for: " + data.age + "\n" +
+            "City: ___\n" +
+            "Documents I have: GST returns / Bank statement / ITR\n" +
             "Please check my business loan options.";
     } else {
-      msg = "Hi Artharohan, I own a business. I need help with a business loan.";
+      msg = "Hi Artharohan, I own a business and need a business loan.\n" +
+            "Amount: " + (data.amount ? show(data.amount) : "Rs ___") + "\n" +
+            "Business type: ___\n" +
+            "City: ___\n" +
+            "Documents I have: GST returns / Bank statement / ITR";
     }
     return "https://wa.me/" + NUMBER + "?text=" + encodeURIComponent(msg);
   }
