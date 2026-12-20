@@ -477,7 +477,7 @@
     for(var i=0;i<STEPS.length;i++){
       var v = data[STEPS[i].key];
       var el = document.getElementById("v"+i);
-      el.textContent = v ? v : (i === current ? "tap below" : "—");
+      el.textContent = v ? v : (i === current ? "tap below" : "-");
       el.className = "val" + (v ? "" : " empty");
       rows[i].className = "entry" + (i === current ? " on" : "");
     }
