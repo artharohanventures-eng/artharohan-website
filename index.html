@@ -776,16 +776,7 @@ function toggleNavDropdown(id) {
   document.getElementById(id).classList.toggle('open');
 }
 document.addEventListener('click', function(e){
-  var wa = e.target.closest('a[href*="wa.me/917838355855"]');
-  if (wa && typeof gtag === 'function') {
-    gtag('event', 'whatsapp_click', {
-      page_name: 'home',
-      button: wa.textContent.trim().slice(0, 80) || wa.className || 'whatsapp_cta',
-      page_path: window.location.pathname,
-      page_title: document.title,
-      link_url: wa.href
-    });
-  }
+  // whatsapp_click is counted once, by nav.js
   if (!e.target.closest('.nav-dropdown')) {
     document.querySelectorAll('.nav-dropdown.open').forEach(function(el){ el.classList.remove('open'); });
   }
